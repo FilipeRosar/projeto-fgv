@@ -20,7 +20,23 @@ namespace FgvVendas.Api.Controllers
         {
             var pedido = await _service.CreateAsync(request);
             
-            return Created($"/api/pedidos/{pedido.CodPedido}", pedido);
+           return CreatedAtAction(nameof(GetById), new { codPedido = pedido.CodPedido }, pedido);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAll(
+            [FromQuery] int? codCliente,
+            [FromQuery] DateOnly? dataInicio,
+            [FromQuery] DateOnly? dataFim)
+        {
+            var pedidos = await _service.GetAllAsync(codCliente, dataInicio, dataFim);
+            return Ok(pedidos);
+        }
+        [HttpGet("{codPedido:int}")]
+        public async Task<IActionResult> GetById([FromRoute] int codPedido)
+        {
+            var pedido = await _service.GetByIdAsync(codPedido);
+            return Ok(pedido);
         }
     }
 }

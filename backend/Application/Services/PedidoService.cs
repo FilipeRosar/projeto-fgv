@@ -76,5 +76,26 @@ namespace FgvVendas.Application.Services
                 ValorTotal = pedido.ValorTotal
             };
         }
+        public async Task<PedidoDetalheResponse> GetByIdAsync (int codPedido)
+        {
+            return await _pedidoRepository.GetByIdAsync(codPedido)
+                ?? throw new NotFoundException($"Pedido com código {codPedido} não encontrado.");
+        }
+        public async Task<IEnumerable<PedidoResumoResponse>> GetAllAsync(int? codCliente, DateOnly? dataInicio, DateOnly? dataFim)
+        {
+            if (codCliente is <= 0)
+            {
+                throw new DomainException("Codigo do cliente invalido");
+            }
+            if (dataInicio > dataFim)
+            {
+                throw new DomainException("Data de inicio maior que data final");
+            }
+            
+            DateTime? inicio = dataInicio?.ToDateTime(TimeOnly.MinValue);
+            DateTime? fimExclusive = dataFim?.AddDays(1).ToDateTime(TimeOnly.MinValue);
+
+            return await _pedidoRepository.GetAllAsync(codCliente, inicio, fimExclusive);
+        }
     }
 }

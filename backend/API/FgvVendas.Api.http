@@ -92,3 +92,24 @@ Content-Type: application/json
     "codCliente": 1,
     "itens": []
 }
+
+### Listar pedidos — 200
+GET {{baseUrl}}/api/pedidos
+
+### Filtrar por cliente — 200
+GET {{baseUrl}}/api/pedidos?codCliente=1
+
+### Filtrar por período — 200
+GET {{baseUrl}}/api/pedidos?dataInicio=2026-12-29&dataFim=2026-12-29
+
+### Combinar filtros — 200
+GET {{baseUrl}}/api/pedidos?codCliente=1&dataInicio=2026-12-29&dataFim=2026-12-29
+
+### Detalhar pedido — 200
+GET {{baseUrl}}/api/pedidos/1
+
+### Pedido inexistente — 404
+GET {{baseUrl}}/api/pedidos/9999
+
+### Período inválido — 400
+GET {{baseUrl}}/api/pedidos?dataInicio=2026-12-29&dataFim=2026-12-28
