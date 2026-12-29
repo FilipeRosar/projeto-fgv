@@ -1,6 +1,25 @@
-@FgvVendas.Api_HostAddress = http://localhost:5129
+@baseUrl = https://localhost:7163
 
-GET {{FgvVendas.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+GET {{baseUrl}}/api/clientes
 
+###
+GET {{baseUrl}}/api/clientes/1
+
+###
+GET {{baseUrl}}/api/clientes/cnpj?cnpj=12345678000195
+
+###
+GET {{baseUrl}}/api/clientes/9999
+
+###
+GET {{baseUrl}}/api/clientes/cnpj?cnpj=123
+
+###
+POST {{baseUrl}}/api/clientes
+Content-Type: application/json
+{
+    "cnpj": "11222333000181",
+    "nome": "Empresa Teste",
+    "email": "teste@example.com"
+}
 ###

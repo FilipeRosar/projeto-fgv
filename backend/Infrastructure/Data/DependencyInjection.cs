@@ -1,4 +1,6 @@
-﻿using FgvVendas.Infrastructure.Data;
+﻿using FgvVendas.Application.Interfaces;
+using FgvVendas.Infrastructure.Data;
+using FgvVendas.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,6 +16,7 @@ namespace FgvVendas.Infrastructure.Data
                     configuration.GetConnectionString("DefaultConnection")));
 
             services.AddScoped<IDbConnectionFactory, DbConnectionFactory>();
+            services.AddScoped<IClienteRepository, ClienteRepository>();
             return services;
         }
     }
