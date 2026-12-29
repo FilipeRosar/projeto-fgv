@@ -39,3 +39,56 @@ Content-Type: application/json
     "preco": 0,
     "estoque": 10
 }
+
+### Verificar estoque inicial — 200
+GET {{baseUrl}}/api/produtos/1
+
+### Pedido com teclado sem estoque — 409
+POST {{baseUrl}}/api/pedidos
+Content-Type: application/json
+
+{
+    "codCliente": 1,
+    "itens": [
+        {
+            "codProduto": 1,
+            "quantidade": 2,
+            "precoUnitario": 899.90
+        },
+        {
+            "codProduto": 2,
+            "quantidade": 1,
+            "precoUnitario": 79.90
+        }
+    ]
+}
+
+### Verificar se o estoque continua intacto
+GET {{baseUrl}}/api/produtos/1
+
+### Pedido válido — 201
+POST {{baseUrl}}/api/pedidos
+Content-Type: application/json
+
+{
+    "codCliente": 1,
+    "itens": [
+        {
+            "codProduto": 1,
+            "quantidade": 2,
+            "precoUnitario": 899.90
+        }
+    ]
+}
+
+### Verificar baixa do estoque
+GET {{baseUrl}}/api/produtos/1
+
+### Pedido vazio — 400
+POST {{baseUrl}}/api/pedidos
+Content-Type: application/json
+
+{
+    "codCliente": 1,
+    "itens": []
+}
