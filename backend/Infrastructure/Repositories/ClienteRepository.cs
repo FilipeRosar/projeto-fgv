@@ -4,8 +4,7 @@ using FgvVendas.Domain.Exceptions;
 using FgvVendas.Domain.Models;
 using FgvVendas.Infrastructure.Data;
 using Microsoft.Data.SqlClient;
-using Microsoft.Data.SqlClient;
-using FgvVendas.Domain.Exceptions;
+
 
 namespace FgvVendas.Infrastructure.Repositories
 {

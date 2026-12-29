@@ -8,7 +8,7 @@ namespace FgvVendas.Application.Interfaces
     public interface IProdutoRepository
     {
         Task<int> CreateAsync(Produto produto);
-        Task<Produto> GetByIdAsync(int codProd);
+        Task<Produto?> GetByIdAsync(int codProd);
         Task<IEnumerable<Produto>> GetAllAsync();
     }
 }

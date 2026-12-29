@@ -21,8 +21,8 @@ namespace FgvVendas.Infrastructure.Repositories
         {
             const string sql = """
                 INSERT INTO Produto (Nome, Preco, Estoque)
-                OUTPUT INSERTED.CodProduto(produto);
-                VALUE (@Nome, @Preco, @Estoque);
+                OUTPUT INSERTED.CodProduto
+                VALUES (@Nome, @Preco, @Estoque);
                 """;
             using var connection = _dbConnectionFactory.CreateConnection();
             return await connection.ExecuteScalarAsync<int>(sql, produto);
@@ -32,14 +32,14 @@ namespace FgvVendas.Infrastructure.Repositories
         {
             const string sql = """
                 SELECT CodProduto, Nome, Preco, Estoque
-                FROM Produto;
+                FROM Produto
                 ORDER BY Nome;
                 """;
             using var connection = _dbConnectionFactory.CreateConnection();
             return await connection.QueryAsync<Produto>(sql);
         }
 
-        public async Task<Produto> GetByIdAsync(int codProd)
+        public async Task<Produto?> GetByIdAsync(int codProd)
         {
             const string sql = """
                 SELECT CodProduto, Nome, Preco, Estoque
