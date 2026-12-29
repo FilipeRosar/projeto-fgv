@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="API/FgvVendas.Api.csproj" />
+  <Project Path="Application/FgvVendas.Application.csproj" />
+  <Project Path="Domain/FgvVendas.Domain.csproj" />
+  <Project Path="Infrastructure/FgvVendas.Infrastructure.csproj" />
+</Solution>

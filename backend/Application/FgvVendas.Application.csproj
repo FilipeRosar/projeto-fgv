@@ -1,7 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\FgvVendas.Domain\FgvVendas.Domain.csproj" />
+    <ProjectReference Include="..\Domain\FgvVendas.Domain.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

@@ -8,12 +8,11 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
-    <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\FgvVendas.Application\FgvVendas.Application.csproj" />
-    <ProjectReference Include="..\FgvVendas.Infrastructure\FgvVendas.Infrastructure.csproj" />
+    <ProjectReference Include="..\Application\FgvVendas.Application.csproj" />
+    <ProjectReference Include="..\Infrastructure\FgvVendas.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
