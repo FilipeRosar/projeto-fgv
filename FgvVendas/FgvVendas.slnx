@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FgvVendas.Api/FgvVendas.Api.csproj" />
+    <Project Path="src/FgvVendas.Application/FgvVendas.Application.csproj" />
+    <Project Path="src/FgvVendas.Domain/FgvVendas.Domain.csproj" />
+    <Project Path="src/FgvVendas.Infrastructure/FgvVendas.Infrastructure.csproj" />
+  </Folder>
+</Solution>
