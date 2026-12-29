@@ -17,6 +17,7 @@ namespace FgvVendas.Infrastructure.Data
 
             services.AddScoped<IDbConnectionFactory, DbConnectionFactory>();
             services.AddScoped<IClienteRepository, ClienteRepository>();
+            services.AddScoped<IProdutoRepository, ProdutoRepository>();
             return services;
         }
     }
