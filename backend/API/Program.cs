@@ -1,6 +1,7 @@
 using FgvVendas.Api.Handlers;
 using FgvVendas.Application.Services;
 using FgvVendas.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,7 +23,8 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("Frontend", policy =>
     {
-       policy.WithOrigins("http://localhost:3000")
+       policy.WithOrigins("http://localhost:3000",
+                          "http://127.0.0.1:3000")
              .AllowAnyHeader()
              .AllowAnyMethod();
     });
@@ -37,13 +39,26 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+if (app.Configuration.GetValue<bool>("Database:ApplyMigrations"))
+{
+    await using var scope = app.Services.CreateAsyncScope();
+
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+    await dbContext.Database.MigrateAsync();
+}
+
+
 app.UseExceptionHandler();
 
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
+if (!app.Configuration.GetValue<bool>("Hosting:HttpOnly"))
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseCors("Frontend");
+
+app.UseAuthorization();
 
 app.MapControllers();
 
