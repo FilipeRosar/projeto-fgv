@@ -216,6 +216,105 @@ namespace FgvVendas.UnitTests.Application.Services
 
             VerificarQuePedidoNaoFoiSalvo();
         }
+        [Fact]
+        public async Task GetByIdAsync_DeveRetornarPedido()
+        {
+            var pedido = new PedidoDetalheResponse
+            {
+                CodPedido = 1,
+                CodCliente = 1,
+                ValorTotal = 250m
+            };
+
+            _pedidoMock
+                .Setup(r => r.GetByIdAsync(1))
+                .ReturnsAsync(pedido);
+
+            var resultado = await _service.GetByIdAsync(1);
+
+            Assert.Equal(1, resultado.CodPedido);
+            Assert.Equal(250m, resultado.ValorTotal);
+        }
+        [Fact]
+        public async Task GetByIdAsync_DeveRejeitarPedidoInexistente()
+        {
+            _pedidoMock
+                .Setup(r => r.GetByIdAsync(999))
+                .ReturnsAsync((PedidoDetalheResponse?)null);
+
+            await Assert.ThrowsAsync<NotFoundException>(
+                () => _service.GetByIdAsync(999));
+        }
+        [Fact]
+        public async Task GetAllAsync_DeveListarPedidosSemFiltros()
+        {
+            var pedidos = new List<PedidoResumoResponse>
+            {
+                new() { CodPedido = 1 }, 
+                new() { CodPedido = 2 }
+            };
+
+            _pedidoMock
+                .Setup(r => r.GetAllAsync(null, null, null))
+                .ReturnsAsync(pedidos);
+
+            var resultado = await _service.GetAllAsync(null, null, null);
+
+            Assert.Equal(2, resultado.Count());
+
+            _pedidoMock.Verify(
+                r => r.GetAllAsync(null, null, null),
+                Times.Once);
+        }
+        [Fact]
+        public async Task GetAllAsync_DeveAplicarFiltros()
+        {
+            var inicio = new DateOnly(2026, 12, 1);
+            var fim = new DateOnly(2026, 12, 31);
+
+            var inicioEsperado = new DateTime(2026, 12, 1);
+            var fimEsperado = new DateTime(2027, 1, 1);
+
+            var pedidos = new List<PedidoResumoResponse>
+            {
+                new() { CodPedido = 1, CodCliente = 1 }
+            };
+
+            _pedidoMock
+                .Setup(r => r.GetAllAsync(
+                    1, inicioEsperado, fimEsperado))
+                .ReturnsAsync(pedidos);
+
+            var resultado = await _service.GetAllAsync(1, inicio, fim);
+
+            Assert.Single(resultado);
+
+            _pedidoMock.Verify(
+                r => r.GetAllAsync(
+                    1, inicioEsperado, fimEsperado),
+                Times.Once);
+        }
+        [Fact]
+        public async Task GetAllAsync_DeveRejeitarPeriodoInvalido()
+        {
+            var inicio = new DateOnly(2026, 12, 31);
+            var fim = new DateOnly(2026, 12, 1);
+
+            await Assert.ThrowsAsync<DomainException>(
+                () => _service.GetAllAsync(null, inicio, fim));
+
+            _pedidoMock.VerifyNoOtherCalls();
+        }
+        [Theory]
+        [InlineData(0)]
+        [InlineData(-1)]
+        public async Task GetAllAsync_DeveRejeitarCodigoClienteInvalido(int codCliente)
+        {
+            await Assert.ThrowsAsync<DomainException>(
+                () => _service.GetAllAsync(codCliente, null, null));
+
+            _pedidoMock.VerifyNoOtherCalls();
+        }
 
     }
 }
