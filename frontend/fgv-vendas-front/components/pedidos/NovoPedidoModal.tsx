@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Modal } from "@/components/ui/Modal";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
+import { useClientes } from "@/hooks/useClientes";
 import { clienteService } from "@/services/cliente.service";
 import { maskCnpj, formatCnpj } from "@/utils/formatters";
 import type { ClienteResponse } from "@/types/cliente";
@@ -19,6 +20,11 @@ export function NovoPedidoModal({ onClose }: NovoPedidoModalProps ){
     const [cliente, setCliete] = useState<ClienteResponse | null>(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
+    const {
+        clientes,
+        loading: carregandoClientes,
+        error: erroClientes,
+    } = useClientes();
 
     async function buscarCliente(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -50,9 +56,33 @@ export function NovoPedidoModal({ onClose }: NovoPedidoModalProps ){
         onClose();
         router.push(`/pedidos/novo?codCliente=${cliente.codCliente}`);
     }
+    function selecionarCliente(codigo: string){
+        const selecionado = clientes.find(
+            (cliente) => cliente.codCliente === Number(codigo)
+        );
+        setCliete(selecionado ?? null);
+        setCnpj(selecionado ? formatCnpj(selecionado.cnpj) : "");
+        setError("");
+    }
     return (
         <Modal open={true} title="Novo Pedido" onClose={onClose}>
             <form onSubmit={buscarCliente} className="space-y-4">
+                <select
+                id="selecionarCliente"
+                value={cliente?.codCliente ?? ""}
+                disabled={carregandoClientes || loading}
+                onChange={(e) => selecionarCliente(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2"
+                >
+                    <option value="">Selecione um cliente</option>
+
+                    {clientes.map((item) => (
+                        <option key={item.codCliente} value={item.codCliente}>
+                            {item.nome} - {formatCnpj(item.cnpj)}
+                        </option>
+                    ))}
+                </select>
+                
                 <Input
                 id="cnpj"
                 label="CNPJ do Cliente"
@@ -86,6 +116,9 @@ export function NovoPedidoModal({ onClose }: NovoPedidoModalProps ){
                     <Button disabled={!cliente || loading} onClick={continuar}>
                         Continuar
                     </Button>
+                    {erroClientes && (
+                    <p className="text-sm text-red-600">{erroClientes}</p>
+                    )}
                 </div>
             </form>
         </Modal>
