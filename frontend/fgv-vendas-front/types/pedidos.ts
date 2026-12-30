@@ -1,15 +1,11 @@
 export interface CreateItemPedidoRequest {
-    codProd: number;
+    codProduto: number;
     quantidade: number;
     precoUnitario: number;
 }
 
 export interface CreatePedidoRequest{
     codCliente: number;
-    itens: CreateItemPedidoRequest[];
-}
-export interface ItemPedidoResponse{
-    codProduto: number;
     itens: CreateItemPedidoRequest[];
 }
 

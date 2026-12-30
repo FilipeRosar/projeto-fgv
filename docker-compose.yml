@@ -9,7 +9,7 @@ services:
     ports:
       - "127.0.0.1:1433:1433"
     volumes:
-      - sql_data:/var/opt/mssql
+      - sql_data_v2:/var/opt/mssql
 
 volumes:
-  sql_data:
+  sql_data_v2:
