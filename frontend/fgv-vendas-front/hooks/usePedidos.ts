@@ -21,7 +21,7 @@ export function usePedidos(){
 
         async function carregarPedidos() {
             try{
-                const response = await pedidoService.getAll();
+                const response = await pedidoService.getAll(filtros);
 
                 if (active){
                     setPedidos(response);
@@ -43,6 +43,6 @@ export function usePedidos(){
         return () => {
             active = false;
         };
-    }, []);
+    }, [filtros]);
     return { pedidos, loading, error, aplicarFiltros }
 }

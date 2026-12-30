@@ -39,3 +39,10 @@ export interface PedidoFiltros{
     dataInicio?: string;
     dataFim?: string;
 }
+export interface ItemPedidoRascunho{
+    codProduto: number;
+    nomeProduto: string;
+    estoque: number;
+    quantidade: string;
+    precoUnitario: string;
+}
