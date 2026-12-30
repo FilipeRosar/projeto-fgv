@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/FgvVendas.UnitTests/FgvVendas.UnitTests.csproj" />
+  </Folder>
   <Project Path="API/FgvVendas.Api.csproj" />
   <Project Path="Application/FgvVendas.Application.csproj" />
   <Project Path="Domain/FgvVendas.Domain.csproj" />
